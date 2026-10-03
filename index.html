@@ -2,18 +2,38 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>fraguio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f5f4f0" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
+  <title>FRAGUIO</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="preload" href="/fonts/iAWriterQuattroS-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <main>
-    <h1>fraguio</h1>
-    <ul>
-      <li><a href="/movies/">movies</a></li>
-      <li><a href="/plaudio/">plaudio</a></li>
-      <li><a href="/folio/">folio</a></li>
-    </ul>
+  <header class="brand">Fraguio</header>
+
+  <main class="index">
+    <nav class="projects" aria-label="Proyectos">
+      <a class="project" href="/movies/">
+        <span class="project__index">01</span>
+        <span class="project__name">Movies</span>
+        <span class="project__arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="project" href="/plaudio/">
+        <span class="project__index">02</span>
+        <span class="project__name">Plaudio</span>
+        <span class="project__arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="project" href="/folio/">
+        <span class="project__index">03</span>
+        <span class="project__name">Folio</span>
+        <span class="project__arrow" aria-hidden="true">→</span>
+      </a>
+    </nav>
   </main>
+
+  <footer class="foot">fraguio.com</footer>
 </body>
 </html>

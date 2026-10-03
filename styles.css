@@ -1,37 +1,155 @@
+@font-face {
+  font-family: 'iA Writer Quattro';
+  src: url('/fonts/iAWriterQuattroS-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  color-scheme: light dark;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bg: #f5f4f0;
+  --fg: #2a2a2a;
+  --fg-dim: #9c9a94;
+  --fg-faint: #c9c7c1;
+  --rule: #e3e1db;
+  --font: 'iA Writer Quattro', 'IBM Plex Sans', system-ui, sans-serif;
+  --ui: 18px;
+  --line-height: 1.65;
+  --ease: 140ms ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111111;
+    --fg: #d6d3cc;
+    --fg-dim: #66645f;
+    --fg-faint: #3a3936;
+    --rule: #2a2927;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
 }
 
 body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: var(--ui);
+  line-height: var(--line-height);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition:
+    background-color var(--ease),
+    color var(--ease);
+}
+
+.brand {
+  position: fixed;
+  top: 1.7rem;
+  left: 1.9rem;
   margin: 0;
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+  user-select: none;
 }
 
-main {
-  text-align: center;
+.index {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 1.5rem;
 }
 
-h1 {
-  font-size: 2.5rem;
-  letter-spacing: 0.05em;
-  margin-bottom: 1.5rem;
+.projects {
+  display: flex;
+  flex-direction: column;
+  width: min(22rem, 100%);
 }
 
-ul {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  gap: 0.75rem;
-}
-
-a {
-  font-size: 1.25rem;
+.project {
+  display: flex;
+  align-items: baseline;
+  gap: 1.1rem;
+  padding: 0.85rem 0.6rem;
+  color: var(--fg);
   text-decoration: none;
+  border-top: 1px solid var(--rule);
+  transition: background-color var(--ease);
 }
 
-a:hover {
-  text-decoration: underline;
+.project:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.project__index {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-faint);
+  transition: color var(--ease);
+}
+
+.project__name {
+  flex: 1;
+  font-size: 0.95rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.project__arrow {
+  color: var(--fg-faint);
+  opacity: 0;
+  transform: translateX(-0.35rem);
+  transition:
+    color var(--ease),
+    opacity var(--ease),
+    transform var(--ease);
+}
+
+.project:focus-visible {
+  outline: 1px solid var(--fg-dim);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .project:hover .project__index,
+  .project:hover .project__arrow {
+    color: var(--fg-dim);
+  }
+
+  .project:hover .project__arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.foot {
+  position: fixed;
+  left: 50%;
+  bottom: 1.7rem;
+  transform: translateX(-50%);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ease: 0s;
+  }
 }
